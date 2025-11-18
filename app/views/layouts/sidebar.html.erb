@@ -1,0 +1,38 @@
+<%= content_for :content do %>
+  <section class="sidebar">
+    <div class="sidebar-overlay"></div>
+
+    <button class="sidebar-toggle" aria-label="Toggle sidebar menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="sidebar-nav">
+      <%= link_to dashboard_path, class: "sidebar-header" do %>
+        <i class="fa-solid fa-gauge"></i>
+        <span>Dashboard</span>
+      <% end %>
+      <div class="sidebar-divider"></div>
+
+      <% sidebar_items = @sidebar_type == :settings ? SidebarHelper::SETTINGS_ITEMS : SidebarHelper::SIDEBAR_ITEMS %>
+      <% sidebar_items.each do |section| %>
+        <% next if section[:admin_only] && !Current.user&.admin? %>
+        <span class="sidebar-main-item"><%= section[:section] %></span>
+        <% section[:items].each do |item| %>
+          <% if @sidebar_type == :settings %>
+            <%= settings_item_link(item) %>
+          <% else %>
+            <div>
+                <%= item[:label] %>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </nav>
+
+    <div class="content">
+      <%= yield %>
+    </div>
+  </section>
+<% end %>
+
+<%= render template: "layouts/application" %>

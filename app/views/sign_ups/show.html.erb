@@ -1,0 +1,14 @@
+<div class="content">
+  <h3>Sign Up</h3>
+  <%= form_with model: @user, url: sign_up_path do |form| %>
+    <%= form_errors_for(@user) %>
+
+    <%= form_input(form, :first_name, required: true, autofocus: true, autocomplete: "given-name") %>
+    <%= form_input(form, :last_name, required: true, autocomplete: "family-name") %>
+    <%= form_input(form, :email_address, type: :email_field, required: true, autocomplete: "email") %>
+    <%= form_input(form, :password, type: :password_field, required: true, autocomplete: "new-password") %>
+    <%= form_input(form, :password_confirmation, type: :password_field, required: true, autocomplete: "new-password") %>
+
+    <%= form_actions(form, nil, submit_text: "Sign up") %>
+  <% end %>
+</div>

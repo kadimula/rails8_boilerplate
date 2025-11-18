@@ -1,0 +1,6 @@
+<div>
+  <%= form.label field, label_text %>
+  <%= form.select field,
+        enum_options_for(model_class, field),
+        include_blank: true %>
+</div>
